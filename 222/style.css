@@ -1,0 +1,31 @@
+  :root { --navy:#2a1454; --jingga:#ff7a30; --emas:#ffc845; --surya:#fff1b8; --jendela:#7c97d1; --langit:linear-gradient(#3b1d78,#8a5cc2 45%,#ff7e8a 80%,#ffd58a); }
+  [data-bs-theme=dark] { --surya:#e8eeff; --jendela:#ffd45c; --langit:linear-gradient(#0b0418,#24104a 70%,#4a2c7a); }
+  body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+  h1,h2,.angka { font-weight:800; letter-spacing:-.02em; }
+  section { scroll-margin-top:70px; }
+  .navbar, .pmb { background:var(--navy); color:#fff; }
+  .hero { background:var(--langit); min-height:90vh; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; color:#fff; }
+  .hero h1 { font-size:clamp(2.6rem,7vw,5.2rem); line-height:1.05; text-shadow:0 4px 30px #2a1454aa; }
+  .surya { position:absolute; right:14%; bottom:22%; width:clamp(90px,15vw,180px); aspect-ratio:1; border-radius:50%; background:var(--surya); box-shadow:0 0 90px 35px var(--surya); animation:terbit 2.5s ease-out both; }
+  @keyframes terbit { from { transform:translateY(300px); opacity:0; } }
+  .hero svg { position:relative; width:100%; height:clamp(170px,34vh,320px); display:block; }
+  .isi { position:relative; z-index:2; }
+  .btn-jingga { background:var(--jingga); color:#1a0d00; font-weight:800; }
+  .btn-jingga:hover { background:var(--emas); color:#1a0d00; }
+  .angka { font-size:clamp(2rem,5vw,3.2rem); color:var(--jingga); }
+  .prodi { transition:transform .2s, border-color .2s; }
+  .prodi:hover { transform:translateY(-8px); border-color:var(--jingga); }
+  .berita { min-height:300px; }
+  @media (prefers-reduced-motion:reduce) { .surya { animation:none; } .prodi { transition:none; } }
+  .sosmed a { display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; margin:0 4px; border-radius:50%; border:1px solid #fff8; color:#fff; font-size:1.3rem; }
+  .sosmed a:hover, .sosmed a:focus-visible { background:var(--jingga); color:#1a0d00; }
+  /* ANIMASI HALUS */
+  .awan { position:absolute; left:-220px; width:180px; height:40px; border-radius:40px; background:#fff3; animation:awan 45s linear infinite; }
+  .awan::before { content:""; position:absolute; left:40px; bottom:14px; width:70px; height:70px; border-radius:50%; background:inherit; }
+  @keyframes awan { to { transform:translateX(calc(100vw + 440px)); } }
+  .isi { animation:muncul 1s ease-out both; }
+  #kartu > div { animation:muncul .5s ease-out both; }
+  @keyframes muncul { from { opacity:0; transform:translateY(20px); } }
+  .sosmed a, .btn-jingga { transition:transform .2s, background-color .2s; }
+  .sosmed a:hover, .btn-jingga:hover { transform:translateY(-4px); }
+  @media (prefers-reduced-motion:reduce) { .awan { display:none; } .isi, #kartu > div { animation:none; } .sosmed a, .btn-jingga { transition:none; } }
